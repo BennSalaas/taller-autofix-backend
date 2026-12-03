@@ -1,4 +1,4 @@
-# taller-mecanico-backend
+# Autofix Backend
 
 src/main/java/com/taller/backend/
 ├── config/          # DataSeeder, CORS

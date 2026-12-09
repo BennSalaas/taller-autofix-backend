@@ -1,3 +1,12 @@
+## ⚠️ Notas para el compañero Motaban... (Leer antes de editar)
+1. **Versión de Java:** El backend está configurado y compilado en **Java 21** (`<java.version>21</java.version>` en `pom.xml`). **No cambiar la versión de Java** en el `pom.xml` ni en los settings del IDE.
+2. **Datos Iniciales:** La base de datos H2 se llena automáticamente al arrancar mediante `config/DataSeeder.java`. No crear otro `DataSeeder` duplicado.
+3. **Estilos e Imágenes:**
+   - Los estilos propios están centralizados en `src/styles/autofix.css` (importado en `src/main.jsx`).
+   - Las imágenes de portada, repuestos y servicios se gestionan desde `src/utils/imagenes.js` (con respaldo automático si no hay conexión).
+   - El estado global del carrito está en `src/context/CartContext.jsx`.
+4. **Flujo Git recomendado:** Antes de subir cambios, ejecutar siempre `git pull origin main` para trabajar sobre la última versión funcional.
+
 # Taller Mecánico & Repuestos AutoFix
 
 Aplicación Full Stack para la gestión integral de un taller mecánico y venta de repuestos en línea, desarrollada con **Spring Boot 3 (Java 21)**, **H2 Database** y **React (Vite + Bootstrap 5)**.

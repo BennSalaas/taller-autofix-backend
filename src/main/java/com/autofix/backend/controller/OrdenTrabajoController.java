@@ -15,6 +15,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import com.autofix.backend.repository.UsuarioRepository;
+import org.springframework.security.core.Authentication;
 
 @RestController
 @RequestMapping("/api/ordenes")
@@ -24,11 +26,41 @@ public class OrdenTrabajoController {
 
     private final OrdenTrabajoRepository ordenRepo;
     private final VehiculoRepository vehiculoRepo;
+    private final UsuarioRepository usuarioRepo;
 
     @GetMapping
     @Operation(summary = "Listar todas las órdenes de trabajo")
     public List<OrdenTrabajo> listar() {
         return ordenRepo.findAll();
+    }
+
+    @GetMapping("/mias")
+    public List<OrdenTrabajo> mias(Authentication auth) {
+        Long mecanicoId = mecanicoDe(auth);
+        return mecanicoId == null ? List.of() : ordenRepo.findByMecanicoIdOrderByIdDesc(mecanicoId);
+    }
+
+    @PatchMapping("/{id}/estado")
+    public ResponseEntity<?> cambiarEstado(@PathVariable Long id, @RequestBody Map<String, String> body,
+                                           Authentication auth) {
+        boolean esAdmin = auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+        return ordenRepo.findById(id).map(o -> {
+            if (!esAdmin && !java.util.Objects.equals(o.getMecanicoId(), mecanicoDe(auth))) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body((Object) Map.of("message", "Esta orden no está asignada a ti"));
+            }
+            String estado = body.get("estado");
+            if (estado == null || estado.isBlank()) {
+                return ResponseEntity.badRequest().body((Object) Map.of("message", "Debe indicar el estado"));
+            }
+            o.setEstado(estado);
+            return ResponseEntity.ok((Object) ordenRepo.save(o));
+        }).orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("message", "Orden de trabajo no encontrada")));
+    }
+
+    private Long mecanicoDe(Authentication auth) {
+        return usuarioRepo.findByUsername(auth.getName()).map(u -> u.getMecanicoId()).orElse(null);
     }
 
     @GetMapping("/{id}")

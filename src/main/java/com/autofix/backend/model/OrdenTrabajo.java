@@ -31,6 +31,7 @@ public class OrdenTrabajo {
     @JoinColumn(name = "vehiculo_id")
     private Vehiculo vehiculo;
 
+    private Integer manoObra;
     private Long mecanicoId;
     private Long sucursalId;
     private Long servicioId;

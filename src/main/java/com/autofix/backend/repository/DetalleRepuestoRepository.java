@@ -6,4 +6,5 @@ import java.util.List;
 
 public interface DetalleRepuestoRepository extends JpaRepository<DetalleRepuesto, Long> {
     List<DetalleRepuesto> findByOrdenTrabajoId(Long ordenTrabajoId);
+    List<DetalleRepuesto> findByOrdenTrabajoVehiculoClienteId(Long clienteId);
 }

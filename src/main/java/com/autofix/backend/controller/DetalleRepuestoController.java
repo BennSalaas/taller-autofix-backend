@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/detalle-repuestos")
+@RequestMapping("/api/v1/detalle-repuestos")
 @RequiredArgsConstructor
 @Tag(name = "Detalle de Repuestos", description = "CRUD completo de repuestos asignados a órdenes de trabajo")
 public class DetalleRepuestoController {

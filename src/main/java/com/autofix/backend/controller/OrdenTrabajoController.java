@@ -19,7 +19,7 @@ import com.autofix.backend.repository.UsuarioRepository;
 import org.springframework.security.core.Authentication;
 
 @RestController
-@RequestMapping("/api/ordenes")
+@RequestMapping("/api/v1/ordenes")
 @RequiredArgsConstructor
 @Tag(name = "Órdenes de Trabajo", description = "CRUD completo de órdenes de trabajo del taller")
 public class OrdenTrabajoController {

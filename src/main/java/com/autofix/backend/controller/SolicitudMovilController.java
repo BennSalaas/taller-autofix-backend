@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/solicitudes-movil")
+@RequestMapping("/api/v1/solicitudes-movil")
 public class SolicitudMovilController {
     private final SolicitudMovilRepository repo;
     private final UsuarioRepository usuarioRepo;

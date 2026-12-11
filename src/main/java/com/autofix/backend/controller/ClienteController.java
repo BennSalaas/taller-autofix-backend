@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/clientes")
+@RequestMapping("/api/v1/clientes")
 @RequiredArgsConstructor
 @Tag(name = "Clientes", description = "CRUD completo de clientes del taller")
 public class ClienteController {

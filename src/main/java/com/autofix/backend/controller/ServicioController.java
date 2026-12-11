@@ -6,7 +6,7 @@ import com.autofix.backend.service.ServicioService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/servicios")
+@RequestMapping("/api/v1/servicios")
 public class ServicioController extends CrudController<Servicio> {
     public ServicioController(ServicioService s) { super(s); }
 }

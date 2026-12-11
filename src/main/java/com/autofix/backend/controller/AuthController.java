@@ -22,7 +22,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/api/v1/auth")
 public class AuthController {
     private final AuthenticationManager manager;
     private final JwtService jwt;
@@ -43,7 +43,7 @@ public class AuthController {
 
     public record RegisterRequest(
             @NotBlank @Size(min = 3, max = 30) String username,
-            @NotBlank @Size(min = 6, max = 72) String password,
+            @NotBlank @Size(min = 4, max = 10) String password,
             @NotBlank String nombre,
             @NotBlank String apellidos,
             @NotBlank String run,
@@ -88,5 +88,15 @@ public class AuthController {
                 .cliente(cliente)
                 .build());
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("message", "Cuenta creada"));
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<Map<String, String>> refresh(@RequestHeader("Authorization") String header) {
+        try {
+            String usuario = jwt.usuario(header.substring(7));
+            return ResponseEntity.ok(Map.of("token", jwt.generar(usuario)));
+        } catch (Exception e) {
+            return ResponseEntity.status(401).body(Map.of("message", "Token inválido o vencido"));
+        }
     }
 }

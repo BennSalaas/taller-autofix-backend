@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/repuestos-usados")
+@RequestMapping("/api/v1/repuestos-usados")
 public class RepuestosUsadosController {
     private final DetalleRepuestoRepository detalleRepo;
     private final RepuestoRepository repuestoRepo;

@@ -32,3 +32,7 @@ build/
 ### VS Code ###
 .vscode/
 *.db
+autofix.db
+*.sqlite
+.idea/
+target/

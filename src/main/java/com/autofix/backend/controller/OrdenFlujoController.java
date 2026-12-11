@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Objects;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/v1")
 public class OrdenFlujoController {
     private final OrdenTrabajoRepository ordenRepo;
     private final DetalleRepuestoRepository detalleRepo;

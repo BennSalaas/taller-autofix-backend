@@ -6,7 +6,7 @@ import com.autofix.backend.service.SucursalService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/sucursales")
+@RequestMapping("/api/v1/sucursales")
 public class SucursalController extends CrudController<Sucursal> {
     public SucursalController(SucursalService s) { super(s); }
 }
